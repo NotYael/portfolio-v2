@@ -68,10 +68,25 @@ const projects = [
 
 const experience = [
   {
+    id: 0,
+    title: "Junior Software Engineer",
+    company: "FREELANCER.COM",
+    date: "January 2026 - Present",
+    location: "Bonifacio Global City, Taguig City",
+    description:
+      "Currently working with the Marketplace Quality Team on the incorporating LLM search into the platform.",
+    technologies: [
+      "Angular",
+      "PHP",
+      "Python",
+      "PostgreSQL",
+    ],
+  },
+  {
     id: 1,
     title: "Software Developer Consultant",
     company: "60Hz BV.",
-    date: "April 2025 - Present",
+    date: "April - June 2025",
     location: "Spijkerstraat, The Netherlands",
     description:
       "Worked on a backend dashboard for the company's operations. Currently, I am working on a Travel Mobile App utilizing React Native, contributing to its development and functionality from a remote setting.",
@@ -98,7 +113,7 @@ const experience = [
     id: 3,
     title: "Student Assistant",
     company: "University Computer Center",
-    date: "September 2023 - Present",
+    date: "September 2023 - December 2025",
     location: "University of the Philippines Diliman, Quezon City",
     description:
       "As a student assistant, I play a crucial role in assisting with the operations of the Diliman Network (DILNET) Helpdesk. My responsibilities also encompass maintaining the overall reliability of the university's networks.",
