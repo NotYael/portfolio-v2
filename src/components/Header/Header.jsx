@@ -1,5 +1,5 @@
 import "./Header.css";
-import ThemeSlider from "../ThemeSlider/ThemeSlider";
+import ThemeSlider from "./ThemeSlider/ThemeSlider";
 
 function Header({ isDarkMode, toggleTheme, scrollToSection, currentSection }) {
   return (

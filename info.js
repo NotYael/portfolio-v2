@@ -11,7 +11,7 @@ const projects = [
     short_description:
       "For this project, I built the frontend using ReactJS and the backend using Express.js and Node.js, which connected to a PostgreSQL database. Additionally, I incorporated the OpenAI API to implement a bottle recognition feature for our Arduino.",
     long_description: "Description 2",
-    image_link: "/me.JPG",
+    image_link: "/me.jpg",
     other_images: [
       "https://www.google.com",
       "https://www.google.com",
@@ -25,8 +25,8 @@ const projects = [
       ],
     },
     logos: {
-      react: "/linkedin.svg",
-      node: "/linkedin.svg",
+      react: "/react-logo.png",
+      express: "/express-logo.png",
       python: "/linkedin.svg",
     },
   },
@@ -35,7 +35,7 @@ const projects = [
     title: "ICT Database System",
     short_description:
       "My group and I developed a centralized database system to track ICT resources across the university. This included implementing Google Mail login for authentication and designing distinct user and administrator interfaces. I also resolved database data retrieval issues.",
-    image_link: "/me.JPG",
+    image_link: "/me.jpg",
     other_images: [
       "https://www.google.com",
       "https://www.google.com",
@@ -57,7 +57,7 @@ const projects = [
     short_description:
       "My partner and I developed a machine learning model to classify book summaries using a labeled dataset of 4,656 summaries across 10 genres. The model utilized both Multinomial Naive Bayes and Random Forest classifiers built with Scikit-learn.",
     long_description: "Description 2",
-    image_link: "/me.JPG",
+    image_link: "/me.jpg",
     other_images: [
       "https://www.google.com",
       "https://www.google.com",

@@ -7,11 +7,14 @@ import About from "./components/About/About";
 import Projects from "./components/Projects/Projects";
 import Experience from "./components/Experience/Experience";
 
+const SECTION_IDS = ["about", "projects", "experience"];
+
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [currentSection, setCurrentSection] = useState("about");
   const contentRightRef = useRef(null);
   const isScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef(null);
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -28,64 +31,77 @@ function App() {
 
   // Track scroll position to update current section
   useEffect(() => {
+    const container = contentRightRef.current;
+    if (!container) return;
+
     const handleScroll = () => {
-      if (contentRightRef.current && !isScrollingRef.current) {
-        const container = contentRightRef.current;
-        const scrollTop = container.scrollTop;
+      if (isScrollingRef.current) return;
 
-        const aboutSection = document.getElementById("about");
-        const projectsSection = document.getElementById("projects");
-        const experienceSection = document.getElementById("experience");
+      const containerTop = container.getBoundingClientRect().top;
+      // A section becomes current once its top crosses this line
+      const threshold = container.clientHeight * 0.3;
+      // The last section can be too short to ever cross the line, so let
+      // hitting the bottom of the container select it
+      const atBottom =
+        container.scrollHeight - container.scrollTop - container.clientHeight <
+        2;
 
-        const sections = [
-          { id: "about", ref: aboutSection },
-          { id: "projects", ref: projectsSection },
-          { id: "experience", ref: experienceSection },
-        ];
+      let current = SECTION_IDS[0];
 
-        let closestSection = "about";
-        let minDistance = Infinity;
-
-        sections.forEach((section) => {
-          if (section.ref) {
-            const offsetTop = section.ref.offsetTop;
-            const distance = Math.abs(offsetTop - scrollTop - 100); // Add buffer
-            if (distance < minDistance) {
-              minDistance = distance;
-              closestSection = section.id;
-            }
+      if (atBottom) {
+        current = SECTION_IDS[SECTION_IDS.length - 1];
+      } else {
+        SECTION_IDS.forEach((id) => {
+          const section = document.getElementById(id);
+          if (
+            section &&
+            section.getBoundingClientRect().top - containerTop <= threshold
+          ) {
+            current = id;
           }
         });
-
-        setCurrentSection(closestSection);
       }
+
+      setCurrentSection(current);
+    };
+
+    handleScroll();
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      container.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, []);
 
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
-    if (section && contentRightRef.current) {
-      const container = contentRightRef.current;
-      const sectionTop = section.offsetTop;
+    const container = contentRightRef.current;
+    if (!section || !container) return;
 
-      const scrollTo = sectionTop - 120;
+    // Distance from the top of the scroll container to the top of the section
+    const offset =
+      section.getBoundingClientRect().top -
+      container.getBoundingClientRect().top;
+    const scrollTo = container.scrollTop + offset - 20;
 
-      // Immediately update the current section when button is clicked
-      setCurrentSection(sectionId);
+    // Immediately update the current section when button is clicked
+    setCurrentSection(sectionId);
 
-      // Prevent scroll listener from interfering
-      isScrollingRef.current = true;
+    // Prevent scroll listener from interfering
+    isScrollingRef.current = true;
+    clearTimeout(scrollTimeoutRef.current);
 
-      container.scrollTo({
-        top: scrollTo,
-        behavior: "smooth",
-      });
+    container.scrollTo({
+      top: scrollTo,
+      behavior: "smooth",
+    });
 
-      // Re-enable scroll detection after animation
-      setTimeout(() => {
-        isScrollingRef.current = false;
-      }, 1000);
-    }
+    // Re-enable scroll detection after animation
+    scrollTimeoutRef.current = setTimeout(() => {
+      isScrollingRef.current = false;
+    }, 1000);
   };
 
   return (
