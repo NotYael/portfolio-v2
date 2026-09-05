@@ -1,0 +1,48 @@
+.tech-bubbles {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* Card variant: never wraps, so every card's bubble row is exactly one line */
+.tech-bubbles-single-row {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.tech-bubbles span {
+  display: flex;
+  height: 20px;
+  padding: 0 10px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  border: 1px solid var(--text-primary);
+  background-color: white;
+  color: #213547;
+  font-family: "IBM Plex Mono";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.light-theme .tech-bubbles span {
+  background-color: #213547;
+  color: #65fcf0;
+}
+
+.tech-bubbles .tech-bubble-more {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+.light-theme .tech-bubbles .tech-bubble-more {
+  background-color: transparent;
+  color: var(--text-primary);
+}

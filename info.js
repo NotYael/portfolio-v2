@@ -12,11 +12,8 @@ const projects = [
       "For this project, I built the frontend using ReactJS and the backend using Express.js and Node.js, which connected to a PostgreSQL database. Additionally, I incorporated the OpenAI API to implement a bottle recognition feature for our Arduino.",
     long_description: "Description 2",
     image_link: "/me.jpg",
-    other_images: [
-      "https://www.google.com",
-      "https://www.google.com",
-      "https://www.google.com",
-    ],
+    // Screenshots for the modal carousel, e.g. ["/ecoloop-1.png", "/ecoloop-2.png"]
+    other_images: [],
     repository_link: {
       status: "public",
       links: [
@@ -38,12 +35,10 @@ const projects = [
     title: "ICT Database System",
     short_description:
       "My group and I developed a centralized database system to track ICT resources across the university. This included implementing Google Mail login for authentication and designing distinct user and administrator interfaces. I also resolved database data retrieval issues.",
+    long_description: "Description 2",
     image_link: "/me.jpg",
-    other_images: [
-      "https://www.google.com",
-      "https://www.google.com",
-      "https://www.google.com",
-    ],
+    // Screenshots for the modal carousel, e.g. ["/ecoloop-1.png", "/ecoloop-2.png"]
+    other_images: [],
     repository_link: {
       status: "Private",
     },
@@ -56,11 +51,8 @@ const projects = [
       "My partner and I developed a machine learning model to classify book summaries using a labeled dataset of 4,656 summaries across 10 genres. The model utilized both Multinomial Naive Bayes and Random Forest classifiers built with Scikit-learn.",
     long_description: "Description 2",
     image_link: "/me.jpg",
-    other_images: [
-      "https://www.google.com",
-      "https://www.google.com",
-      "https://www.google.com",
-    ],
+    // Screenshots for the modal carousel, e.g. ["/ecoloop-1.png", "/ecoloop-2.png"]
+    other_images: [],
     repository_link: {
       status: "public",
       links: ["https://github.com/NotYael/book-classifier-ml.git"],

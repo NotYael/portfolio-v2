@@ -12,6 +12,7 @@
   --text-secondary: rgba(255, 255, 255, 0.6);
   --text-accent: #646cff;
   --background-color: #242424;
+  --surface-color: #0a1240;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -29,6 +30,7 @@
   --text-secondary: #4a5568;
   --text-accent: #646cff;
   --background-color: #ffffff;
+  --surface-color: #ffffff;
 }
 
 a {

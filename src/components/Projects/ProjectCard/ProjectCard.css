@@ -1,15 +1,37 @@
+/*
+ * The card is exactly as tall as its 1:1 image. Every row below has a fixed
+ * height, and the sum is budgeted to fit inside --project-card-size, so the
+ * card bottom always lines up with the bottom of the picture.
+ */
 .project-card {
+  --project-card-size: 183px;
+
   display: flex;
   align-items: stretch;
   align-self: stretch;
+  height: var(--project-card-size);
   border-radius: 36px;
   border: 1px solid var(--text-primary);
   overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  background-color: rgba(128, 128, 128, 0.12);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
 .project-card-image {
-  width: 183px;
-  height: 100%;
+  width: var(--project-card-size);
+  height: var(--project-card-size);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   object-fit: cover;
   border-top-left-radius: 36px;
   border-bottom-left-radius: 36px;
@@ -20,131 +42,61 @@
   padding: 16px;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 8px;
   flex: 1 0 0;
+  min-width: 0; /* lets the text children truncate instead of stretching */
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .project-card-title {
+  align-self: stretch;
   color: var(--text-primary);
   font-family: "IBM Plex Mono";
   font-size: 24px;
   font-style: italic;
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/*
+ * Always occupies exactly three lines - clamped when longer, reserved when
+ * shorter. This is what keeps every card the same height.
+ */
 .project-card-short-description {
+  align-self: stretch;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: calc(3 * 1.4em);
   color: var(--text-primary);
   font-family: "IBM Plex Mono";
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.4;
 }
 
 .project-card-footer {
   display: flex;
   align-items: center;
   align-self: stretch;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-/* Matches the technology bubbles in ExperienceCard.css */
-.project-card-technologies {
-  display: flex;
-  align-items: center;
   justify-content: flex-start;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 16px;
+  min-width: 0;
+  margin-top: auto;
 }
 
-.project-card-technologies span {
-  display: flex;
-  height: 20px;
-  padding: 0 10px;
-  justify-content: center;
-  align-items: center;
-  border-radius: 20px;
-  border: 1px solid var(--text-primary);
-  background-color: white;
-  color: #213547;
-  font-family: "IBM Plex Mono";
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-}
-
-.light-theme .project-card-technologies span {
-  background-color: #213547;
-  color: #65fcf0;
-}
-
-.repository-link {
-  display: flex;
-  height: 32px;
-  width: 120px;
-  flex-shrink: 0;
-  padding: 0 16px;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  border-radius: 20px;
-  border: 1px solid var(--text-primary);
-  color: var(--text-primary);
-  font-family: "IBM Plex Mono";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.repository-link:hover {
-  background-color: var(--text-primary);
-  color: var(--background-color, #242424);
-}
-
-.repository-link.private {
-  cursor: default;
-  opacity: 0.7;
-}
-
-.repository-link.private:hover {
-  background-color: transparent;
-  color: var(--text-primary);
-}
-
-.repository-links-split {
-  display: flex;
-  gap: 12px;
-  height: 32px;
-  width: 154px;
-  flex-shrink: 0;
-}
-
-.repository-link-split {
-  display: flex;
-  height: 32px;
-  width: 54px;
-  padding: 0 8px;
-  justify-content: center;
-  align-items: center;
-  border-radius: 20px;
-  border: 1px solid var(--text-primary);
-  color: var(--text-primary);
-  font-family: "IBM Plex Mono";
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.repository-link-split:hover {
-  background-color: var(--text-primary);
-  color: var(--background-color, #242424);
+/*
+ * Pin the repo buttons right even when the card has no tech bubbles at all
+ * (TechBubbles renders nothing for an empty list, so space-between would
+ * leave a lone button sitting on the left).
+ */
+.project-card-footer .repository-link,
+.project-card-footer .repository-links-split {
+  margin-left: auto;
 }

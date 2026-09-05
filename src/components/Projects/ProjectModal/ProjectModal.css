@@ -1,0 +1,169 @@
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+  /* .content-right is the real scroller and the modal lives inside it,
+     so stop wheel events chaining through to the page behind */
+  overscroll-behavior: contain;
+}
+
+.project-modal {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  border: 1px solid var(--text-primary);
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+}
+
+.project-modal:focus {
+  outline: none;
+}
+
+.project-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: "IBM Plex Mono";
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.project-modal-close:hover {
+  border: none;
+  background-color: rgba(128, 128, 128, 0.25);
+}
+
+/* Carousel */
+.project-modal-carousel {
+  position: relative;
+  flex: 1 1 45%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-modal-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--text-primary);
+  border-radius: 50%;
+  background-color: var(--surface-color);
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-arrow:hover {
+  border-color: var(--text-primary);
+  background-color: var(--text-primary);
+  color: var(--surface-color);
+}
+
+.carousel-arrow-previous {
+  left: 8px;
+}
+
+.carousel-arrow-next {
+  right: 8px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--text-primary);
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.carousel-dot.active {
+  background-color: var(--text-primary);
+}
+
+/* Content */
+.project-modal-content {
+  flex: 1 1 55%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-right: 32px;
+}
+
+.project-modal-title {
+  color: var(--text-primary);
+  font-family: "IBM Plex Mono";
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.project-modal-description {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: "IBM Plex Mono";
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .project-modal {
+    flex-direction: column;
+  }
+
+  .project-modal-content {
+    padding-right: 0;
+  }
+}

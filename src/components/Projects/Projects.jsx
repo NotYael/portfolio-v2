@@ -1,13 +1,25 @@
+import { useCallback, useState } from "react";
 import "./Projects.css";
 import ProjectCard from "./ProjectCard/ProjectCard";
+import ProjectModal from "./ProjectModal/ProjectModal";
 import { projects } from "../../../info";
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+  const closeModal = useCallback(() => setSelectedProject(null), []);
+
   return (
     <div className="projects">
       {projects.map((project) => (
-        <ProjectCard key={project.id} project={project} />
+        <ProjectCard
+          key={project.id}
+          project={project}
+          onSelect={() => setSelectedProject(project)}
+        />
       ))}
+      {selectedProject && (
+        <ProjectModal project={selectedProject} onClose={closeModal} />
+      )}
     </div>
   );
 }
