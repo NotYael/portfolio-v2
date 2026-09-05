@@ -66,12 +66,10 @@ export default function ProjectCard({ project }) {
         <span className="project-card-short-description">
           {project.short_description}
         </span>
-        <div className="project-card-logos">
-          <div className="logo-circles">
-            {Object.entries(project.logos).map(([key, value]) => (
-              <div className="logo-circle" key={key}>
-                <img src={value} alt={key} />
-              </div>
+        <div className="project-card-footer">
+          <div className="project-card-technologies">
+            {project.technologies.map((technology) => (
+              <span key={technology}>{technology}</span>
             ))}
           </div>
           {renderRepositoryLinks()}

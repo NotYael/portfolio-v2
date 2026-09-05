@@ -24,11 +24,14 @@ const projects = [
         "https://github.com/NotYael/iot-backend.git",
       ],
     },
-    logos: {
-      react: "/react-logo.png",
-      express: "/express-logo.png",
-      python: "/linkedin.svg",
-    },
+    technologies: [
+      "React",
+      "Express.js",
+      "Node.js",
+      "PostgreSQL",
+      "OpenAI API",
+      "Arduino",
+    ],
   },
   {
     id: 2,
@@ -44,12 +47,7 @@ const projects = [
     repository_link: {
       status: "Private",
     },
-    logos: {
-      react: "/linkedin.svg",
-      node: "/linkedin.svg",
-      python: "/linkedin.svg",
-      rah: "/linkedin.svg",
-    },
+    technologies: [],
   },
   {
     id: 3,
@@ -67,12 +65,12 @@ const projects = [
       status: "public",
       links: ["https://github.com/NotYael/book-classifier-ml.git"],
     },
-    logos: {
-      react: "/linkedin.svg",
-      node: "/linkedin.svg",
-      python: "/linkedin.svg",
-      rah: "/linkedin.svg",
-    },
+    technologies: [
+      "Python",
+      "Scikit-learn",
+      "Naive Bayes",
+      "Random Forest",
+    ],
   },
 ];
 
