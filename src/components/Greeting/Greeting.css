@@ -36,3 +36,28 @@
   letter-spacing: 0;
   color: var(--text-primary);
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .greeting-container {
+    width: 100%;
+    height: auto;
+    margin-top: 28px;
+  }
+
+  .name-container {
+    width: 100%;
+  }
+
+  .name {
+    font-size: 44px;
+  }
+
+  .job-container {
+    width: auto;
+  }
+
+  .job {
+    font-size: 22px;
+  }
+}

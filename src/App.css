@@ -58,3 +58,42 @@
   margin: 40px 0;
   flex-shrink: 0;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .app {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding: 24px 20px 40px;
+    overflow: visible;
+    /* Centering would split any overflow to both sides and clip the left */
+    align-items: stretch;
+  }
+
+  .content {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    height: auto;
+    gap: 0;
+  }
+
+  /* On mobile the page itself scrolls instead of the right column */
+  .content-left,
+  .content-right {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .content-right {
+    margin-top: 0;
+    padding-right: 0;
+    overflow-y: visible;
+  }
+
+  .line {
+    margin: 32px 0;
+  }
+}

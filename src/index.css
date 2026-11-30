@@ -73,3 +73,20 @@ button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  /* The app owns its own scrolling on mobile, so drop the centering flexbox */
+  body {
+    display: block;
+  }
+
+  /*
+   * Pin the root to the viewport. Without this it is sized to its widest
+   * descendant and centred, which drags every section off the left edge.
+   */
+  #root {
+    width: 100%;
+    min-width: 0;
+  }
+}

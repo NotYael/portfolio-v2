@@ -47,3 +47,30 @@
   font-weight: 500;
   color: var(--text-primary);
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .about {
+    margin: 28px 0 0 0;
+    padding-bottom: 0;
+  }
+
+  .me-image {
+    width: 100%;
+  }
+
+  .about-text-title {
+    font-size: 24px;
+    margin: 20px 0 12px 0;
+  }
+
+  .about-text-description {
+    font-size: 14px;
+    line-height: 140%;
+  }
+
+  /* The arrow hints at the right column's own scrollbar, which mobile drops */
+  .scroll-down {
+    display: none;
+  }
+}

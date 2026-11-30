@@ -14,3 +14,15 @@
   line-height: normal;
   align-self: flex-end;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .experience {
+    gap: 28px;
+    padding: 0 0 8px 0;
+  }
+
+  .resume {
+    font-size: 14px;
+  }
+}

@@ -73,3 +73,41 @@
   background-color: #213547;
   color: #65fcf0;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  /*
+   * There is no room to sit the company beside the title (or the location
+   * beside the date) in a single column, so both rows stack instead.
+   */
+  .experience-card-title,
+  .experience-card-extra {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2px;
+  }
+
+  .experience-card-title {
+    font-size: 20px;
+  }
+
+  .experience-card-extra {
+    font-size: 14px;
+    margin: 6px 0;
+  }
+
+  .experience-card-description {
+    font-size: 14px;
+    line-height: 145%;
+  }
+
+  .experience-card-technologies {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .experience-card-technologies span {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+}

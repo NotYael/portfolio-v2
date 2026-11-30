@@ -8,10 +8,14 @@ import Projects from "./components/Projects/Projects";
 import Experience from "./components/Experience/Experience";
 
 const SECTION_IDS = ["about", "projects", "experience"];
+const MOBILE_QUERY = "(max-width: 768px)";
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [currentSection, setCurrentSection] = useState("about");
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia(MOBILE_QUERY).matches
+  );
   const contentRightRef = useRef(null);
   const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef(null);
@@ -29,22 +33,47 @@ function App() {
     }
   }, [isDarkMode]);
 
+  // On mobile the page scrolls as a whole; on desktop the right column does
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(MOBILE_QUERY);
+    const handleChange = (event) => setIsMobile(event.matches);
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
   // Track scroll position to update current section
   useEffect(() => {
     const container = contentRightRef.current;
     if (!container) return;
 
+    const scroller = isMobile ? window : container;
+
+    // Whichever element scrolls, describe it the same way
+    const readScroller = () =>
+      isMobile
+        ? {
+            top: 0,
+            height: window.innerHeight,
+            scrollTop: window.scrollY,
+            scrollHeight: document.documentElement.scrollHeight,
+          }
+        : {
+            top: container.getBoundingClientRect().top,
+            height: container.clientHeight,
+            scrollTop: container.scrollTop,
+            scrollHeight: container.scrollHeight,
+          };
+
     const handleScroll = () => {
       if (isScrollingRef.current) return;
 
-      const containerTop = container.getBoundingClientRect().top;
+      const { top, height, scrollTop, scrollHeight } = readScroller();
       // A section becomes current once its top crosses this line
-      const threshold = container.clientHeight * 0.3;
+      const threshold = height * 0.3;
       // The last section can be too short to ever cross the line, so let
       // hitting the bottom of the container select it
-      const atBottom =
-        container.scrollHeight - container.scrollTop - container.clientHeight <
-        2;
+      const atBottom = scrollHeight - scrollTop - height < 2;
 
       let current = SECTION_IDS[0];
 
@@ -55,7 +84,7 @@ function App() {
           const section = document.getElementById(id);
           if (
             section &&
-            section.getBoundingClientRect().top - containerTop <= threshold
+            section.getBoundingClientRect().top - top <= threshold
           ) {
             current = id;
           }
@@ -66,25 +95,28 @@ function App() {
     };
 
     handleScroll();
-    container.addEventListener("scroll", handleScroll, { passive: true });
+    scroller.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll);
 
     return () => {
-      container.removeEventListener("scroll", handleScroll);
+      scroller.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
     };
-  }, []);
+  }, [isMobile]);
 
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
     const container = contentRightRef.current;
     if (!section || !container) return;
 
+    const scroller = isMobile ? window : container;
     // Distance from the top of the scroll container to the top of the section
-    const offset =
-      section.getBoundingClientRect().top -
-      container.getBoundingClientRect().top;
-    const scrollTo = container.scrollTop + offset - 20;
+    const containerTop = isMobile
+      ? 0
+      : container.getBoundingClientRect().top;
+    const scrollTop = isMobile ? window.scrollY : container.scrollTop;
+    const offset = section.getBoundingClientRect().top - containerTop;
+    const scrollTo = scrollTop + offset - 20;
 
     // Immediately update the current section when button is clicked
     setCurrentSection(sectionId);
@@ -93,7 +125,7 @@ function App() {
     isScrollingRef.current = true;
     clearTimeout(scrollTimeoutRef.current);
 
-    container.scrollTo({
+    scroller.scrollTo({
       top: scrollTo,
       behavior: "smooth",
     });
