@@ -52,7 +52,7 @@
 .project-card-title {
   align-self: stretch;
   color: var(--text-primary);
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 24px;
   font-style: italic;
   font-weight: 500;
@@ -74,7 +74,7 @@
   overflow: hidden;
   height: calc(3 * 1.4em);
   color: var(--text-primary);
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;

@@ -44,7 +44,7 @@
   border-radius: 50%;
   background-color: transparent;
   color: var(--text-primary);
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
@@ -141,7 +141,7 @@
 
 .project-modal-title {
   color: var(--text-primary);
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 24px;
   font-style: italic;
   font-weight: 500;
@@ -151,7 +151,7 @@
 .project-modal-description {
   margin: 0;
   color: var(--text-primary);
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;

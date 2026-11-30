@@ -9,7 +9,7 @@
   border-radius: 20px;
   border: 1px solid var(--text-primary);
   color: var(--text-primary);
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
@@ -52,7 +52,7 @@
   border-radius: 20px;
   border: 1px solid var(--text-primary);
   color: var(--text-primary);
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;

@@ -11,7 +11,7 @@
   align-items: flex-start;
   justify-content: space-between;
   align-self: stretch;
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 24px;
   font-style: normal;
   font-weight: 700;
@@ -24,7 +24,7 @@
   align-items: flex-start;
   justify-content: space-between;
   align-self: stretch;
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 16px;
   font-style: italic;
   font-weight: 400;
@@ -34,7 +34,7 @@
 }
 
 .experience-card-description {
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -62,7 +62,7 @@
   border: 1px solid var(--text-primary);
   background-color: white;
   color: #213547;
-  font-family: "IBM Plex Mono";
+  font-family: "IBM Plex Mono", monospace;
   font-size: 14px;
   font-style: normal;
   font-weight: 500;
