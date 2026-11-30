@@ -49,8 +49,17 @@
   box-sizing: border-box;
 }
 
-.project-card-title {
+/* Title and the optional progress badge share one line; the title truncates */
+.project-card-heading {
+  display: flex;
+  align-items: center;
   align-self: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+
+.project-card-title {
+  min-width: 0;
   color: var(--text-primary);
   font-family: "IBM Plex Mono", monospace;
   font-size: 24px;

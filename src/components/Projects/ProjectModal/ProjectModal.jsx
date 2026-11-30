@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./ProjectModal.css";
 import TechBubbles from "../TechBubbles/TechBubbles";
 import RepositoryLinks from "../RepositoryLinks/RepositoryLinks";
+import ProgressBadge from "../ProgressBadge/ProgressBadge";
 
 export default function ProjectModal({ project, onClose }) {
   const [imageIndex, setImageIndex] = useState(0);
@@ -102,9 +103,12 @@ export default function ProjectModal({ project, onClose }) {
         )}
 
         <div className="project-modal-content">
-          <span className="project-modal-title" id="project-modal-title">
-            {project.title}
-          </span>
+          <div className="project-modal-heading">
+            <span className="project-modal-title" id="project-modal-title">
+              {project.title}
+            </span>
+            <ProgressBadge inProgress={project.in_progress} />
+          </div>
           <p className="project-modal-description">
             {project.long_description ?? project.short_description}
           </p>
