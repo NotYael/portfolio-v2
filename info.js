@@ -105,7 +105,7 @@ const projects = [
     repository_link: {
       status: "Private",
     },
-    technologies: [],
+    technologies: ["HTML", "PHP", "JavaScript"],
   },
   {
     id: 6,
