@@ -1,6 +1,23 @@
 .projects {
+  padding: 60px 0;
+}
+
+/*
+ * A query container so each card can lay itself out by the width it is
+ * actually given. It deliberately excludes the modal: containment would make
+ * this list the containing block for the modal's position: fixed backdrop.
+ */
+.project-list {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 60px 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 1024px) {
+  /* The divider lines above and below already space this section */
+  .projects {
+    padding: 0;
+  }
 }

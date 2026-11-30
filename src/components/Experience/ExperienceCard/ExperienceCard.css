@@ -75,7 +75,7 @@
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   /*
    * There is no room to sit the company beside the title (or the location
    * beside the date) in a single column, so both rows stack instead.

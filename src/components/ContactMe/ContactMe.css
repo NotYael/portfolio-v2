@@ -25,7 +25,7 @@
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .contact-me {
     padding: 20px 0 0 0;
   }

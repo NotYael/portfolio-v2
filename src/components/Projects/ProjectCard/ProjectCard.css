@@ -100,3 +100,45 @@
 .project-card-footer .repository-links-split {
   margin-left: auto;
 }
+
+/*
+ * Too narrow for the image to sit beside the text (phones, and the desktop
+ * right column on small laptops): stack the image on top as a banner and let
+ * the card grow to fit.
+ */
+@container (max-width: 479px) {
+  .project-card {
+    flex-direction: column;
+    height: auto;
+    border-radius: 24px;
+  }
+
+  .project-card-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+  }
+
+  .project-card-content {
+    flex: none;
+  }
+
+  .project-card-title {
+    font-size: 20px;
+  }
+
+  .project-card-short-description {
+    font-size: 14px;
+  }
+
+  /* Bubbles get their own row so the repo buttons don't crush them */
+  .project-card-footer {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .project-card-footer .tech-bubbles {
+    flex-basis: 100%;
+  }
+}

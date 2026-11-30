@@ -16,7 +16,7 @@
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .experience {
     gap: 28px;
     padding: 0 0 8px 0;

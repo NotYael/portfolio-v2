@@ -6,7 +6,8 @@
 }
 
 .me-image {
-  width: 387px;
+  width: 100%;
+  max-width: 387px;
 }
 
 .about-text {
@@ -49,14 +50,14 @@
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .about {
     margin: 28px 0 0 0;
     padding-bottom: 0;
   }
 
   .me-image {
-    width: 100%;
+    max-width: 480px;
   }
 
   .about-text-title {

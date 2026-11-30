@@ -75,7 +75,7 @@ button:focus-visible {
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   /* The app owns its own scrolling on mobile, so drop the centering flexbox */
   body {
     display: block;

@@ -8,7 +8,8 @@ import Projects from "./components/Projects/Projects";
 import Experience from "./components/Experience/Experience";
 
 const SECTION_IDS = ["about", "projects", "experience"];
-const MOBILE_QUERY = "(max-width: 768px)";
+// Must match the single-column breakpoint in the CSS
+const MOBILE_QUERY = "(max-width: 1024px)";
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(true);

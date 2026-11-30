@@ -42,7 +42,9 @@
   height: 32px;
   border: none;
   border-radius: 50%;
-  background-color: transparent;
+  /* Opaque so it stays visible when the stacked layout puts it over the image */
+  background-color: var(--surface-color);
+  z-index: 1;
   color: var(--text-primary);
   font-family: "IBM Plex Mono", monospace;
   font-size: 28px;

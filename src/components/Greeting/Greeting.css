@@ -2,13 +2,10 @@
   display: flex;
   flex-direction: column;
   margin-top: 40px;
-  width: 519px;
-  height: 242px;
   gap: 2px;
 }
 
 .name-container {
-  width: 519px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -16,15 +13,12 @@
 
 .name {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 96px;
+  /* Shrinks with the left column so "I'm Yael." never runs under the photo */
+  font-size: clamp(64px, 9vw - 16px, 96px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0;
   color: var(--text-primary);
-}
-
-.job-container {
-  width: 250px;
 }
 
 .job {
@@ -38,26 +32,16 @@
 }
 
 /* ---------- Mobile ---------- */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .greeting-container {
-    width: 100%;
-    height: auto;
     margin-top: 28px;
   }
 
-  .name-container {
-    width: 100%;
-  }
-
   .name {
-    font-size: 44px;
-  }
-
-  .job-container {
-    width: auto;
+    font-size: clamp(44px, 9vw, 72px);
   }
 
   .job {
-    font-size: 22px;
+    font-size: clamp(22px, 4vw, 30px);
   }
 }
