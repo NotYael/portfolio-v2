@@ -7,18 +7,27 @@
   min-width: 0;
 }
 
-/* Card variant: never wraps, so every card's bubble row is exactly one line */
-.tech-bubbles-single-row {
-  flex-wrap: nowrap;
+/*
+ * Card variant: a single row of icons that takes all the free width, so
+ * TechIconRow can measure how many fit. Anything that still doesn't fit wraps
+ * onto a second row that is clipped away, so an icon is never cut in half.
+ */
+.tech-bubbles-icons {
+  flex: 1 1 0;
+  gap: 6px;
+  height: 28px;
+  align-content: flex-start;
   overflow: hidden;
 }
 
-.tech-bubbles span {
-  display: flex;
-  height: 20px;
+.tech-bubble {
+  display: inline-flex;
+  height: 24px;
   padding: 0 10px;
+  gap: 6px;
   justify-content: center;
   align-items: center;
+  box-sizing: border-box;
   border-radius: 20px;
   border: 1px solid var(--text-primary);
   background-color: white;
@@ -32,17 +41,36 @@
   flex-shrink: 0;
 }
 
-.light-theme .tech-bubbles span {
+.tech-bubble svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.light-theme .tech-bubble {
   background-color: #213547;
   color: #65fcf0;
 }
 
-.tech-bubbles .tech-bubble-more {
-  background-color: transparent;
-  color: var(--text-primary);
+.tech-bubble-icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
 }
 
-.light-theme .tech-bubbles .tech-bubble-more {
+.tech-bubble-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Fixed width so TechIconRow can reserve room for it */
+.tech-bubble-more,
+.light-theme .tech-bubble-more {
+  width: 40px;
+  height: 28px;
+  padding: 0;
   background-color: transparent;
   color: var(--text-primary);
 }

@@ -3,8 +3,8 @@ import TechBubbles from "../TechBubbles/TechBubbles";
 import RepositoryLinks from "../RepositoryLinks/RepositoryLinks";
 import ProgressBadge from "../ProgressBadge/ProgressBadge";
 
-// Bubbles past this collapse into a "+N" chip; the rest show in the modal
-const CARD_TECHNOLOGY_LIMIT = 3;
+// Icons past this collapse into a "+N" chip; the modal lists everything
+const CARD_TECHNOLOGY_LIMIT = 5;
 
 export default function ProjectCard({ project, onSelect }) {
   const handleKeyDown = (event) => {
@@ -39,6 +39,7 @@ export default function ProjectCard({ project, onSelect }) {
           <TechBubbles
             technologies={project.technologies}
             limit={CARD_TECHNOLOGY_LIMIT}
+            iconsOnly
           />
           <RepositoryLinks repositoryLink={project.repository_link} />
         </div>
