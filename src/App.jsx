@@ -43,6 +43,33 @@ function App() {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
+  // On desktop only the right column scrolls, so wheel scrolling anywhere
+  // else on the page (the greeting, the header) is forwarded to it
+  useEffect(() => {
+    if (isMobile) return;
+    const container = contentRightRef.current;
+    if (!container) return;
+
+    const handleWheel = (event) => {
+      // The right column, and the project modal inside it, scroll natively
+      if (container.contains(event.target)) return;
+      // Leave ctrl + wheel (zoom) to the browser
+      if (event.ctrlKey) return;
+
+      // Some mice report lines or pages rather than pixels
+      let delta = event.deltaY;
+      if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) delta *= 16;
+      if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) {
+        delta *= container.clientHeight;
+      }
+
+      container.scrollBy({ top: delta });
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: true });
+    return () => window.removeEventListener("wheel", handleWheel);
+  }, [isMobile]);
+
   // Track scroll position to update current section
   useEffect(() => {
     const container = contentRightRef.current;
