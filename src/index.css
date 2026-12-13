@@ -45,6 +45,8 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 button { font: inherit; color: inherit; }
 
 .label { font: 500 0.6875rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+/* Key phrases marked **like this** in info.js */
+.accent-bold { font-weight: 700; color: var(--accent); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.45rem 0.75rem;

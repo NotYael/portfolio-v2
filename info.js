@@ -1,7 +1,7 @@
 const about = {
   paragraphs: [
-    "I'm Danyael (Yael), a software engineer on the Marketplace Quality team at Freelancer.com, where I work on integrating LLM-powered search into the platform. I studied Computer Science at the University of the Philippines Diliman.",
-    "My strongest work is on the backend. On Urban Quest I own the Supabase backend: the PostgreSQL schema, the row-level security policies, and a suite of more than 100 pgTAP tests covering its access rules. I am currently building toward a role in cloud engineering. Outside work I follow technology and finance, read, and play video games.",
+    "I'm Danyael (Yael), a software engineer on the **Marketplace Quality team at Freelancer.com**, where I work on **integrating LLM-powered search** into the platform. I studied Computer Science at the University of the Philippines Diliman.",
+    "My strongest work is on the backend. On Urban Quest I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies, and a suite of **more than 100 pgTAP tests** covering its access rules. I am currently building toward a role in **cloud engineering**. Outside work I follow technology and finance, read, and play video games.",
   ],
   facts: [
     ["Core stack", "TypeScript, Next.js, Supabase, PostgreSQL, Python"],

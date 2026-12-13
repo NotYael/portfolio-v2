@@ -52,7 +52,6 @@
 .modal-body, .modal-aside { padding-top: 0.9rem; border-top: 1px solid var(--line); min-width: 0; }
 .modal-body { display: grid; gap: 1rem; align-content: start; }
 .modal-body p { margin: 0; font-size: 1.0625rem; line-height: 1.65; }
-.modal-body strong { font-weight: 700; color: var(--accent); }
 .modal-aside { display: grid; gap: 1.4rem; align-content: start; }
 .modal-body h4, .aside-block h4 { margin: 0; }
 .figures { display: grid; gap: 1rem; margin: 0; }

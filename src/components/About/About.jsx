@@ -1,5 +1,6 @@
 import "./About.css";
 import { about } from "../../../info";
+import { withBold } from "../../withBold";
 
 export default function About() {
   return (
@@ -9,7 +10,7 @@ export default function About() {
       </div>
       <div className="about">
         {about.paragraphs.map((text) => (
-          <p key={text}>{text}</p>
+          <p key={text}>{withBold(text)}</p>
         ))}
         <dl className="facts">
           {about.facts.map(([label, value]) => (

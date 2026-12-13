@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./ProjectModal.css";
 import Status from "../Status/Status";
-
-// **phrase** in an overview paragraph renders in bold
-const withBold = (text) =>
-  text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+import { withBold } from "../../../withBold";
 
 export default function ProjectModal({ project, onClose }) {
   const dialogRef = useRef(null);
