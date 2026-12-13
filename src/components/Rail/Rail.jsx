@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./Rail.css";
 
 const EMAIL = "contactdanyael@gmail.com";
+const RESUME = "https://drive.google.com/file/d/1g2i_3h2NgKefqh5CxKGNNXaHbIP08FNi/view?usp=sharing";
 const SECTIONS = [
   ["about", "About"],
   ["work", "Work"],
@@ -102,6 +103,9 @@ export default function Rail() {
         ))}
       </nav>
       <div className="reach">
+        <a className="btn solid resume" href={RESUME} target="_blank" rel="noopener noreferrer">
+          Résumé ↗
+        </a>
         <div className="email">
           <a href={`mailto:${EMAIL}`} ref={emailRef}>
             {EMAIL}

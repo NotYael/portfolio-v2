@@ -54,6 +54,8 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn.solid:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 
 .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .stack li {
