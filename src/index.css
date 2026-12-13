@@ -1,92 +1,70 @@
+/* Palette: navy frame with one warm coral accent. Type: Archivo (display), Source Serif 4 (body), IBM Plex Mono (labels). */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  /* Global text color variables - Dark theme (default) */
-  --text-primary: rgba(255, 255, 255, 0.87);
-  --text-secondary: rgba(255, 255, 255, 0.6);
-  --text-accent: #646cff;
-  --background-color: #242424;
-  --surface-color: #0a1240;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --paper: #f5f7fa;
+  --surface: #e9eef4;
+  --ink: #0d1b2a;
+  --muted: #4a5a6e;
+  --line: #d5dde7;
+  --accent: #c73a36;
+  --live: #127a63;
+  --stage: #0d1b2a;
+  --scrim: rgb(6 12 22 / 0.62);
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
 }
 
-/* Light theme class */
-.light-theme {
-  color: #213547;
-  background: linear-gradient(180deg, #65fcf0 6.63%, #fff 100%);
-
-  /* Light mode text color variables */
-  --text-primary: #213547;
-  --text-secondary: #4a5568;
-  --text-accent: #646cff;
-  --background-color: #ffffff;
-  --surface-color: #ffffff;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1b2a;
+    --surface: #16263a;
+    --ink: #e6e8e4;
+    --muted: #9aa8ba;
+    --line: #253650;
+    --accent: #ff6b62;
+    --live: #5fd4b0;
+    --stage: #060e17;
+    --scrim: rgb(2 6 12 / 0.72);
+    color-scheme: dark;
+  }
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* Keep the page still behind an open project */
+html:has(dialog[open]) { overflow: hidden; }
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.55 var(--body); -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+button { font: inherit; color: inherit; }
+
+.label { font: 500 0.6875rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.45rem 0.75rem;
+  font: 600 0.8125rem/1 var(--display); font-stretch: 105%; text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.stack li {
+  font: 400 0.6875rem/1 var(--mono); padding: 0.3rem 0.45rem;
+  border: 1px solid var(--line); border-radius: 2px; color: var(--muted);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
+.dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--live); flex: none; }
+.status { display: inline-flex; align-items: center; gap: 0.4rem; font: 500 0.6875rem/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.status.live { color: var(--live); }
+.status:not(.live) .dot { background: var(--line); }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 1024px) {
-  /* The app owns its own scrolling on mobile, so drop the centering flexbox */
-  body {
-    display: block;
-  }
-
-  /*
-   * Pin the root to the viewport. Without this it is sized to its widest
-   * descendant and centred, which drags every section off the left edge.
-   */
-  #root {
-    width: 100%;
-    min-width: 0;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }

@@ -1,28 +1,24 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import "./Projects.css";
+import { projects } from "../../../info";
 import ProjectCard from "./ProjectCard/ProjectCard";
 import ProjectModal from "./ProjectModal/ProjectModal";
-import { projects } from "../../../info";
 
 export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
-  const closeModal = useCallback(() => setSelectedProject(null), []);
+  const [openProject, setOpenProject] = useState(null);
 
   return (
-    <div className="projects">
-      {/* Cards size themselves off this list; the modal must stay outside it */}
-      <div className="project-list">
+    <section id="work" aria-labelledby="work-heading">
+      <div className="sec-head">
+        <h2 id="work-heading">Selected work</h2>
+        <span className="label">{projects.length} projects · newest first</span>
+      </div>
+      <div className="project-grid">
         {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            onSelect={() => setSelectedProject(project)}
-          />
+          <ProjectCard key={project.slug} project={project} onOpen={() => setOpenProject(project)} />
         ))}
       </div>
-      {selectedProject && (
-        <ProjectModal project={selectedProject} onClose={closeModal} />
-      )}
-    </div>
+      {openProject && <ProjectModal project={openProject} onClose={() => setOpenProject(null)} />}
+    </section>
   );
 }

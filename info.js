@@ -1,186 +1,158 @@
 const about = {
-  title: "Nice to meet you!",
-  description:
-    "My name is Danyael, but feel free to call me Yael. I am a 4th year Computer Science student from the University of the Philippines Diliman. I am a full-stack developer with a passion for creating well designed and functional applications. I am also a tech and finance enthusiast. I love playing video games, watching movies and series, and reading books in my spare time. Currently, I am studying to become a Cloud Engineer.",
+  paragraphs: [
+    "I'm Danyael (Yael), a software engineer on the Marketplace Quality team at Freelancer.com, where I work on integrating LLM-powered search into the platform. I studied Computer Science at the University of the Philippines Diliman.",
+    "My strongest work is on the backend. On Urban Quest I own the Supabase backend: the PostgreSQL schema, the row-level security policies, and a suite of more than 100 pgTAP tests covering its access rules. I am currently building toward a role in cloud engineering. Outside work I follow technology and finance, read, and play video games.",
+  ],
+  facts: [
+    ["Core stack", "TypeScript, Next.js, Supabase, PostgreSQL, Python"],
+    ["Next focus", "Cloud engineering"],
+    ["Education", "BS Computer Science, UP Diliman"],
+  ],
 };
 
-// Newest first. `in_progress: true` shows an "In progress" badge on the card and modal.
+// Newest first. `live: true` shows "In progress". In `long`, **phrase** renders in bold.
+// `shots` are files in public/shots; the first one is the card's cover.
 const projects = [
   {
-    id: 1,
+    slug: "portal",
     title: "The Portal + Job Agent",
-    in_progress: true,
-    short_description:
-      "A private all-in-one workspace for my expenses, goals, journal and reminders, fed by a Python job agent that finds and scores remote job openings for me every day.",
-    long_description:
-      "The Portal is a single-user web app that brings my expenses, goals, journal, reminders and job search together behind one login. It runs on Next.js and Supabase, with Gemini handling quick-add parsing, spending insights and questions about my budget. Each AI call tries several models in order and falls back to rule-based answers when they are unavailable. A Vercel cron job emails me a weekly digest through Resend. The job agent is a Python bot that runs daily on GitHub Actions: it pulls remote jobs from free job boards, filters them by keyword, has Gemini score each one against my resume, saves the best matches to the Portal and pings me on Telegram. The Portal shows the bot's live status from its run log, so I can tell when it is late or failing.",
-    image_link: "/me.jpg",
-    other_images: [],
-    repository_link: {
-      status: "public",
-      links: ["https://github.com/NotYael/the-portal.git"],
-    },
-    technologies: [
-      "Next.js",
-      "Supabase",
-      "Python",
-      "Gemini API",
-      "TypeScript",
-      "GitHub Actions",
-      "Resend",
+    live: true,
+    role: "Personal project · built end to end",
+    short:
+      "A personal productivity platform for expenses, goals, journaling and reminders, paired with an automated agent that finds and ranks remote job openings every day.",
+    long: [
+      "A single-user Next.js and Supabase application that brings finances, goals, journaling, reminders and job search together behind one login. Gemini powers natural-language quick entry, spending insights and budget questions. Each AI request **falls back through a ranked list of models and then to rule-based responses**, so features keep working when a provider is unavailable. A scheduled Vercel job sends a **weekly email digest** through Resend.",
+      "The job agent is a Python service that **runs daily on GitHub Actions**. It collects listings from public job boards, filters them by keyword, **scores each one against my resume with Gemini**, saves the strongest matches to the Portal and sends alerts through Telegram. The Portal reads the agent's run log to show its status, so **late or failed runs are visible at a glance**.",
+    ],
+    stack: ["Next.js", "Supabase", "Python", "Gemini API", "TypeScript", "GitHub Actions", "Resend"],
+    repos: [["github.com/NotYael/the-portal", "https://github.com/NotYael/the-portal"]],
+    shots: [
+      "/shots/portal-1-home.webp",
+      "/shots/portal-3-job-agent.webp",
+      "/shots/portal-2-expenses.webp",
+      "/shots/portal-4-digest.webp",
     ],
   },
   {
-    id: 2,
+    slug: "urban-quest",
     title: "Urban Quest",
-    in_progress: true,
-    short_description:
-      "A social app for London built around activities: pick something to do, join or start a small group going to it and chat before you meet. I own the Supabase backend and built most of the recent app features.",
-    long_description:
-      "Urban Quest is a two-person build. I own the backend: I designed the Postgres schema for activities, groups, chat, profiles, connections and moderation, wrote row-level security so people only see what they are allowed to, and wrote the SQL functions behind joining groups and connecting after meeting. The database also keeps contact details out of group chats and enforces blocking and reporting. Over 100 pgTAP tests cover these access rules. In the Expo app I built profiles and onboarding, group chat with replies, reactions, edits and unread counts, and redesigned the Home, activity and Groups screens. I also grew the Playwright end-to-end suite from 38 tests to 84. Separately, I built the promo and waitlist site in Next.js.",
-    image_link: "/me.jpg",
-    other_images: [],
-    repository_link: {
-      status: "Private",
-    },
-    technologies: [
-      "React Native",
-      "Supabase",
-      "PostgreSQL",
-      "Expo",
-      "TypeScript",
-      "Playwright",
-      "Next.js",
+    live: true,
+    role: "Two-person team · I own the backend",
+    short:
+      "An activity-based social app for London: users join or start small groups heading to the same activity and coordinate in group chat. I own the backend and much of the recent app work.",
+    figures: [
+      ["100+", "pgTAP tests on access rules"],
+      ["38 → 84", "Playwright end-to-end tests"],
+    ],
+    long: [
+      "Built by a two-person team. I **designed the PostgreSQL schema** for activities, groups, chat, profiles, connections and moderation, **implemented row-level security** so users can reach only the data they are permitted to see, and wrote the SQL functions behind joining groups and connecting after a meetup. **Privacy and safety rules live in the database itself**: it keeps contact details out of group chats and enforces blocking and reporting.",
+      "On the Expo client I delivered profiles and onboarding, **group chat with replies, reactions, edits and unread counts**, and redesigns of the Home, activity and Groups screens. I also **expanded the Playwright end-to-end suite from 38 to 84 tests** and built the marketing and waitlist site in Next.js.",
+    ],
+    stack: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript", "Playwright", "Next.js"],
+    shots: [
+      "/shots/urban-quest-0-app.webp",
+      "/shots/urban-quest-5-app-chat.webp",
+      "/shots/urban-quest-1-site-hero.webp",
+      "/shots/urban-quest-2-site-how.webp",
+      "/shots/urban-quest-3-site-company.webp",
+      "/shots/urban-quest-4-site-join.webp",
     ],
   },
   {
-    id: 3,
+    slug: "ca-design-house",
     title: "CA Design House",
-    in_progress: true,
-    short_description:
-      "A website for an architecture firm in the Philippines, with pages for the firm's projects, team and design process, and a contact form that stores inquiries and sends email notifications.",
-    long_description:
-      "I am building the website for C.A. Design House, an architecture firm in the Philippines. It is built with Next.js and includes an animated logo intro, a services overview, project and team pages with their own detail pages, a page walking through the firm's design process, and a contact form. Inquiries from the form are saved to Supabase and trigger email notifications through Resend.",
-    image_link: "/me.jpg",
-    other_images: [],
-    repository_link: {
-      status: "Private",
-    },
-    technologies: ["Next.js", "TypeScript", "Supabase", "Resend"],
-  },
-  {
-    id: 4,
-    title: "EcoLoop Website",
-    short_description:
-      "For this project, I built the frontend using ReactJS and the backend using Express.js and Node.js, which connected to a PostgreSQL database. Additionally, I incorporated the OpenAI API to implement a bottle recognition feature for our Arduino.",
-    long_description: "Description 2",
-    image_link: "/me.jpg",
-    // Screenshots for the modal carousel, e.g. ["/ecoloop-1.png", "/ecoloop-2.png"]
-    other_images: [],
-    repository_link: {
-      status: "public",
-      links: [
-        "https://github.com/NotYael/iot-frontend.git",
-        "https://github.com/NotYael/iot-backend.git",
-      ],
-    },
-    technologies: [
-      "React",
-      "Express.js",
-      "Node.js",
-      "PostgreSQL",
-      "OpenAI API",
-      "Arduino",
+    live: true,
+    role: "Client project · developer",
+    short:
+      "A website for a Philippine architecture firm presenting its projects, team and design process, with a contact form that records inquiries and sends email notifications.",
+    long: [
+      "Developed in Next.js and TypeScript for C.A. Design House. The site includes an animated logo introduction, a services overview, **project and team pages with dedicated detail views**, and a walkthrough of the firm's design process. Inquiries from the contact form are **stored in Supabase and trigger email notifications through Resend**.",
     ],
+    stack: ["Next.js", "TypeScript", "Supabase", "Resend"],
+    shots: ["/shots/ca-design-house-1-home.webp"],
   },
   {
-    id: 5,
-    title: "ICT Database System",
-    short_description:
-      "My group and I developed a centralized database system to track ICT resources across the university. This included implementing Google Mail login for authentication and designing distinct user and administrator interfaces. I also resolved database data retrieval issues.",
-    long_description: "Description 2",
-    image_link: "/me.jpg",
-    // Screenshots for the modal carousel, e.g. ["/ecoloop-1.png", "/ecoloop-2.png"]
-    other_images: [],
-    repository_link: {
-      status: "Private",
-    },
-    technologies: ["HTML", "PHP", "JavaScript"],
+    slug: "ecoloop",
+    title: "EcoLoop",
+    live: false,
+    role: "Team IoT project · I built the web stack",
+    short:
+      "An IoT recycling project that pairs Arduino hardware with a web platform. I built the full web stack and the AI-based bottle recognition.",
+    long: [
+      "I developed the **React frontend** and a **Node.js and Express backend on PostgreSQL**, and **integrated the OpenAI API to recognise bottles** for the project's Arduino hardware.",
+    ],
+    stack: ["React", "Express.js", "Node.js", "PostgreSQL", "OpenAI API", "Arduino"],
+    repos: [
+      ["Frontend", "https://github.com/NotYael/iot-frontend"],
+      ["Backend", "https://github.com/NotYael/iot-backend"],
+    ],
+    shots: ["/shots/ecoloop-1-login.webp", "/shots/ecoloop-2-points.webp"],
   },
   {
-    id: 6,
-    title: "Book Classification Machine Learning Model",
-    short_description:
-      "My partner and I developed a machine learning model to classify book summaries using a labeled dataset of 4,656 summaries across 10 genres. The model utilized both Multinomial Naive Bayes and Random Forest classifiers built with Scikit-learn.",
-    long_description: "Description 2",
-    image_link: "/me.jpg",
-    // Screenshots for the modal carousel, e.g. ["/ecoloop-1.png", "/ecoloop-2.png"]
-    other_images: [],
-    repository_link: {
-      status: "public",
-      links: ["https://github.com/NotYael/book-classifier-ml.git"],
-    },
-    technologies: [
-      "Python",
-      "Scikit-learn",
-      "Naive Bayes",
-      "Random Forest",
+    slug: "book-classifier",
+    title: "Book Genre Classifier",
+    live: false,
+    role: "Academic project · built with a partner",
+    short:
+      "A text-classification model that predicts a book's genre from its summary, comparing Naive Bayes and Random Forest approaches.",
+    figures: [
+      ["4,657", "Labelled summaries"],
+      ["10", "Genres"],
+      ["69.4%", "Test accuracy (Naive Bayes)"],
+    ],
+    long: [
+      "Built with a partner in Scikit-learn on a labelled dataset of **4,657 book summaries across 10 genres**. The data is heavily imbalanced, with ten times as many thriller summaries as travel, so the Random Forest used **balanced class weights**. After tuning, Multinomial Naive Bayes reached **69.4% accuracy on the held-out test set**, slightly ahead of the Random Forest at 68.3%.",
+    ],
+    stack: ["Python", "Scikit-learn", "Naive Bayes", "Random Forest"],
+    repos: [["github.com/NotYael/book-classifier-ml", "https://github.com/NotYael/book-classifier-ml"]],
+    shots: [
+      "/shots/book-classifier-genres.webp",
+      "/shots/book-classifier-models.webp",
+      "/shots/book-classifier-confusion.webp",
     ],
   },
 ];
 
 const experience = [
   {
-    id: 0,
+    id: "freelancer",
     title: "Junior Software Engineer",
-    company: "FREELANCER.COM",
-    date: "January 2026 - Present",
-    location: "Bonifacio Global City, Taguig City",
+    company: "Freelancer.com",
+    dates: "Jan 2026 – Present",
+    location: "BGC, Taguig",
     description:
-      "Currently working with the Marketplace Quality Team on the incorporating LLM search into the platform.",
-    technologies: [
-      "Angular",
-      "PHP",
-      "Python",
-      "PostgreSQL",
-    ],
+      "Member of the Marketplace Quality team, integrating LLM-powered search into the Freelancer.com marketplace.",
+    stack: ["Angular", "PHP", "Python", "PostgreSQL"],
   },
   {
-    id: 1,
-    title: "Software Developer Consultant",
-    company: "60Hz BV.",
-    date: "April - June 2025",
-    location: "Spijkerstraat, The Netherlands",
-    description:
-      "Worked on a backend dashboard for the company's operations. Currently, I am working on a Travel Mobile App utilizing React Native, contributing to its development and functionality from a remote setting.",
-    technologies: [
-      "Angular",
-      "TypeScript",
-      "Flask",
-      "PostgreSQL",
-      "React Native",
-      "MongoDB",
-    ],
-  },
-  {
-    id: 2,
-    title: "Engineering Intern",
-    company: "Enstack Technologies Inc.",
-    date: "June - August 2024",
-    location: "Bonifacio Global City, Taguig City",
-    description:
-      "During my internship, I actively resolved application bugs and significantly enhanced the user interface and experience. My contributions included building a sales report graph using Chart.js and a product report table. I also developed an AWS Lambda function to modify responses from the NinjaVan API and was responsible for developing and integrating backend APIs to support various application features.",
-    technologies: ["Angular", "TypeScript", "Flask", "PostgreSQL"],
-  },
-  {
-    id: 3,
+    id: "ucc",
     title: "Student Assistant",
-    company: "University Computer Center",
-    date: "September 2023 - December 2025",
-    location: "University of the Philippines Diliman, Quezon City",
+    company: "the University Computer Center",
+    dates: "Sep 2023 – Dec 2025",
+    location: "UP Diliman",
     description:
-      "As a student assistant, I play a crucial role in assisting with the operations of the Diliman Network (DILNET) Helpdesk. My responsibilities also encompass maintaining the overall reliability of the university's networks.",
-    technologies: [],
+      "Supported the Diliman Network (DILNET) Helpdesk and helped maintain the reliability of the university's network services.",
+    stack: [],
+  },
+  {
+    id: "60hz",
+    title: "Software Developer Consultant",
+    company: "60Hz BV",
+    dates: "Apr – Jun 2025",
+    location: "Remote, Netherlands",
+    description:
+      "Built an internal dashboard for company operations, then contributed remotely to the development of a React Native travel app.",
+    stack: ["Angular", "TypeScript", "Flask", "PostgreSQL", "React Native", "MongoDB"],
+  },
+  {
+    id: "enstack",
+    title: "Engineering Intern",
+    company: "Enstack Technologies",
+    dates: "Jun – Aug 2024",
+    location: "BGC, Taguig",
+    description:
+      "Resolved application defects and improved the UI and user experience. Built a sales report chart in Chart.js and a product report table, developed an AWS Lambda function to transform NinjaVan API responses, and implemented backend APIs for new features.",
+    stack: ["Angular", "TypeScript", "Flask", "PostgreSQL", "AWS Lambda"],
   },
 ];
 

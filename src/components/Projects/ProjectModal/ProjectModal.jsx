@@ -1,121 +1,138 @@
 import { useEffect, useRef, useState } from "react";
 import "./ProjectModal.css";
-import TechBubbles from "../TechBubbles/TechBubbles";
-import RepositoryLinks from "../RepositoryLinks/RepositoryLinks";
-import ProgressBadge from "../ProgressBadge/ProgressBadge";
+import Status from "../Status/Status";
+
+// **phrase** in an overview paragraph renders in bold
+const withBold = (text) =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 
 export default function ProjectModal({ project, onClose }) {
-  const [imageIndex, setImageIndex] = useState(0);
-  const [failedImages, setFailedImages] = useState([]);
   const dialogRef = useRef(null);
+  const [index, setIndex] = useState(0);
+  const { shots } = project;
+  const count = shots.length;
 
-  // Close on Escape, lock background scrolling, and move focus into the dialog
+  // A native modal dialog brings focus trapping, Escape to close and the backdrop
   useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
-    };
+    const dialog = dialogRef.current;
+    if (!dialog.open) dialog.showModal();
+  }, []);
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleKeyDown);
-    dialogRef.current?.focus();
+  const close = () => dialogRef.current.close();
+  const step = (delta) => setIndex((current) => (current + delta + count) % count);
 
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [onClose]);
-
-  // Drop any image that fails to load so a bad URL never shows a broken icon
-  const images = [project.image_link, ...(project.other_images ?? [])].filter(
-    (image) => image && !failedImages.includes(image)
-  );
-  const currentIndex = Math.min(imageIndex, Math.max(images.length - 1, 0));
-
-  const handleImageError = (image) => {
-    setFailedImages((current) =>
-      current.includes(image) ? current : [...current, image]
-    );
+  const handleKeyDown = (event) => {
+    if (count < 2) return;
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
   };
 
-  const goToPrevious = () =>
-    setImageIndex((currentIndex - 1 + images.length) % images.length);
-  const goToNext = () => setImageIndex((currentIndex + 1) % images.length);
-
   return (
-    <div className="project-modal-backdrop" onClick={onClose}>
-      <div
-        className="project-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="project-modal-title"
-        tabIndex={-1}
-        ref={dialogRef}
-        onClick={(event) => event.stopPropagation()}
-      >
-        <button
-          className="project-modal-close"
-          onClick={onClose}
-          aria-label="Close project details"
-        >
-          &times;
-        </button>
+    <dialog
+      ref={dialogRef}
+      className="project-modal"
+      aria-labelledby="project-modal-title"
+      onClose={onClose}
+      onKeyDown={handleKeyDown}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) close(); // click on the backdrop
+      }}
+    >
+      <div className="modal-inner">
+        <header className="modal-head">
+          <div>
+            <h3 id="project-modal-title">{project.title}</h3>
+            <div className="modal-meta">
+              <Status live={project.live} />
+              <span className="role">{project.role}</span>
+            </div>
+          </div>
+          <button type="button" className="icon-btn" onClick={close} aria-label="Close project details">
+            ✕
+          </button>
+        </header>
 
-        {images.length > 0 && (
-          <div className="project-modal-carousel">
-            <img
-              src={images[currentIndex]}
-              alt={`${project.title} screenshot ${currentIndex + 1}`}
-              className="project-modal-image"
-              onError={() => handleImageError(images[currentIndex])}
-            />
-            {images.length > 1 && (
-              <>
-                <button
-                  className="carousel-arrow carousel-arrow-previous"
-                  onClick={goToPrevious}
-                  aria-label="Previous image"
-                >
-                  &#8249;
-                </button>
-                <button
-                  className="carousel-arrow carousel-arrow-next"
-                  onClick={goToNext}
-                  aria-label="Next image"
-                >
-                  &#8250;
-                </button>
-                <div className="carousel-dots">
-                  {images.map((_, index) => (
-                    <button
-                      key={index}
-                      className={`carousel-dot ${
-                        index === currentIndex ? "active" : ""
-                      }`}
-                      onClick={() => setImageIndex(index)}
-                      aria-label={`Go to image ${index + 1}`}
-                    />
-                  ))}
-                </div>
-              </>
+        <div className="modal-grid">
+          <div className="modal-media">
+            <div className="stage">
+              {count > 0 && (
+                <img src={shots[index]} alt={`${project.title} screenshot ${index + 1} of ${count}`} />
+              )}
+              {count > 1 && (
+                <>
+                  <button type="button" className="icon-btn nav-btn prev" onClick={() => step(-1)} aria-label="Previous image">
+                    ←
+                  </button>
+                  <button type="button" className="icon-btn nav-btn next" onClick={() => step(1)} aria-label="Next image">
+                    →
+                  </button>
+                  <span className="counter">
+                    {index + 1} / {count}
+                  </span>
+                </>
+              )}
+            </div>
+            {count > 1 && (
+              <div className="thumbs">
+                {shots.map((shot, i) => (
+                  <button
+                    key={shot}
+                    type="button"
+                    className="thumb"
+                    onClick={() => setIndex(i)}
+                    aria-label={`Show image ${i + 1}`}
+                    aria-current={i === index ? "true" : undefined}
+                  >
+                    <img src={shot} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
             )}
           </div>
-        )}
 
-        <div className="project-modal-content">
-          <div className="project-modal-heading">
-            <span className="project-modal-title" id="project-modal-title">
-              {project.title}
-            </span>
-            <ProgressBadge inProgress={project.in_progress} />
+          <div className="modal-body">
+            <h4 className="label">Overview</h4>
+            {project.long.map((text) => (
+              <p key={text}>{withBold(text)}</p>
+            ))}
           </div>
-          <p className="project-modal-description">
-            {project.long_description ?? project.short_description}
-          </p>
-          <TechBubbles technologies={project.technologies} />
-          <RepositoryLinks repositoryLink={project.repository_link} />
+
+          <aside className="modal-aside" aria-label="Project facts">
+            {project.figures && (
+              <dl className="figures">
+                {project.figures.map(([value, label]) => (
+                  <div key={label}>
+                    <dt className="label">{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div className="aside-block">
+              <h4 className="label">Built with</h4>
+              <ul className="stack">
+                {project.stack.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="aside-block">
+              <h4 className="label">Code</h4>
+              <div className="repos">
+                {project.repos ? (
+                  project.repos.map(([label, href]) => (
+                    <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+                      {label} ↗
+                    </a>
+                  ))
+                ) : (
+                  <span>Private repository</span>
+                )}
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

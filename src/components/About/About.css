@@ -1,77 +1,8 @@
-.about {
-  display: flex;
-  flex-direction: column;
-  margin: 100px 0 0 0;
-  padding-bottom: 20px;
+.about { display: grid; gap: 1.25rem; }
+.about p { margin: 0; max-width: 40rem; }
+.facts {
+  margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.9rem 1.5rem; padding-top: 0.25rem;
 }
-
-.me-image {
-  width: 100%;
-  max-width: 387px;
-}
-
-.about-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.about-text-title {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 100%;
-  letter-spacing: 0;
-  color: var(--text-primary);
-  margin: 16px 0;
-}
-
-.about-text-description {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 125%;
-  letter-spacing: 0.2px;
-  color: var(--text-primary);
-}
-
-.scroll-down {
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
-  margin-bottom: 8px;
-}
-
-.scroll-down span {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 1024px) {
-  .about {
-    margin: 28px 0 0 0;
-    padding-bottom: 0;
-  }
-
-  .me-image {
-    max-width: 480px;
-  }
-
-  .about-text-title {
-    font-size: 24px;
-    margin: 20px 0 12px 0;
-  }
-
-  .about-text-description {
-    font-size: 14px;
-    line-height: 140%;
-  }
-
-  /* The arrow hints at the right column's own scrollbar, which mobile drops */
-  .scroll-down {
-    display: none;
-  }
-}
+.facts div { display: grid; gap: 0.1rem; }
+.facts dd { margin: 0; font-size: 0.9375rem; }
