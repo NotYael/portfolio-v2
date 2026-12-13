@@ -1,12 +1,12 @@
 const about = {
   paragraphs: [
-    "I'm Danyael (Yael), a software engineer on the **Marketplace Quality team at Freelancer.com**, where I work on **integrating LLM-powered search** into the platform. I studied Computer Science at the University of the Philippines Diliman.",
+    "I'm Danyael (Yael), a software engineer and Computer Science graduate of the University of the Philippines Diliman (2025). From January to November 2026 I was a junior software engineer on the **Marketplace Quality team at Freelancer.com**, working on **LLM-powered search** and checkout performance. I'm now **open to junior and associate software engineer roles**.",
     "My strongest work is on the backend. On Urban Quest I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies, and a suite of **more than 100 pgTAP tests** covering its access rules. I am currently building toward a role in **cloud engineering**. Outside work I follow technology and finance, read, and play video games.",
   ],
   facts: [
     ["Core stack", "TypeScript, Next.js, Supabase, PostgreSQL, Python"],
     ["Next focus", "Cloud engineering"],
-    ["Education", "BS Computer Science, UP Diliman"],
+    ["Education", "BS Computer Science, UP Diliman, 2025"],
   ],
 };
 
@@ -118,11 +118,11 @@ const experience = [
     id: "freelancer",
     title: "Junior Software Engineer",
     company: "Freelancer.com",
-    dates: "Jan 2026 – Present",
+    dates: "Jan – Nov 2026",
     location: "BGC, Taguig",
     description:
-      "Member of the Marketplace Quality team, integrating LLM-powered search into the Freelancer.com marketplace.",
-    stack: ["Angular", "PHP", "Python", "PostgreSQL"],
+      "Marketplace Quality team. Moved the AI proposal writer off a retiring fine-tuned model, **cutting cost per request by about 85%**; replaced 14 sequential browser calls in checkout with one backend endpoint, benchmarked **33% faster on desktop and 41% on mobile**; and cut an Elasticsearch query at 20× candidate volume from 47 s to a **0.9 s median**. Shipped **68 production changes** with about 300 automated tests.",
+    stack: ["Angular", "TypeScript", "PHP", "Symfony", "Python", "Elasticsearch"],
   },
   {
     id: "ucc",

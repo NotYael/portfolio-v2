@@ -1,5 +1,6 @@
 import "./Experience.css";
 import { experience } from "../../../info";
+import { withBold } from "../../withBold";
 
 export default function Experience() {
   return (
@@ -20,7 +21,7 @@ export default function Experience() {
               <h3>
                 {job.title} <span>at {job.company}</span>
               </h3>
-              <p>{job.description}</p>
+              <p>{withBold(job.description)}</p>
               {job.stack.length > 0 && (
                 <ul className="stack">
                   {job.stack.map((tech) => (

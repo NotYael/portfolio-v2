@@ -92,7 +92,7 @@ export default function Rail() {
         </p>
         <p className="now">
           <span className="dot" aria-hidden="true" />
-          Junior Software Engineer at Freelancer.com
+          Open to Junior / Associate Software Engineer roles
         </p>
       </div>
       <nav className="toc" aria-label="Sections">
