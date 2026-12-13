@@ -1,22 +1,37 @@
 import "./Experience.css";
 import { experience } from "../../../info";
-import { useState } from "react";
-import ExperienceCard from "./ExperienceCard/ExperienceCard";
 
 export default function Experience() {
   return (
-    <div className="experience">
-      {experience.map((experience) => (
-        <ExperienceCard key={experience.id} experience={experience} />
-      ))}
-      <div className="experience-line"></div>
-      <a
-        href="https://drive.google.com/file/d/1xXqV1j3OihP4DaxRo6Mgb4_gIxRFzBFP/view?usp=sharing"
-        target="_blank"
-        className="resume"
-      >
-        View my resume ↗
-      </a>
-    </div>
+    <section id="experience" aria-labelledby="experience-heading">
+      <div className="sec-head">
+        <h2 id="experience-heading">Experience</h2>
+        <span className="label">Since 2023</span>
+      </div>
+      <ul className="jobs">
+        {experience.map((job) => (
+          <li key={job.id}>
+            <div className="when">
+              {job.dates}
+              <br />
+              {job.location}
+            </div>
+            <div className="job">
+              <h3>
+                {job.title} <span>at {job.company}</span>
+              </h3>
+              <p>{job.description}</p>
+              {job.stack.length > 0 && (
+                <ul className="stack">
+                  {job.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

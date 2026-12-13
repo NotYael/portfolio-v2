@@ -3,15 +3,23 @@ import { about } from "../../../info";
 
 export default function About() {
   return (
-    <div className="about">
-      <img src="/me.jpg" alt="me" className="me-image" />
-      <div className="about-text">
-        <span className="about-text-title">{about.title}</span>
-        <span className="about-text-description">{about.description}</span>
+    <section id="about" aria-labelledby="about-heading">
+      <div className="sec-head">
+        <h2 id="about-heading">About</h2>
       </div>
-      <div className="scroll-down">
-        <span>⮟</span>
+      <div className="about">
+        {about.paragraphs.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+        <dl className="facts">
+          {about.facts.map(([label, value]) => (
+            <div key={label}>
+              <dt className="label">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </div>
+    </section>
   );
 }

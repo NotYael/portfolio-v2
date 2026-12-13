@@ -1,153 +1,25 @@
-/*
- * The card is exactly as tall as its 1:1 image. Every row below has a fixed
- * height, and the sum is budgeted to fit inside --project-card-size, so the
- * card bottom always lines up with the bottom of the picture.
- */
-.project-card {
-  --project-card-size: 183px;
-
-  display: flex;
-  align-items: stretch;
-  align-self: stretch;
-  height: var(--project-card-size);
-  border-radius: 36px;
-  border: 1px solid var(--text-primary);
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+.project-card { position: relative; display: grid; gap: 0.55rem; align-content: start; min-width: 0; }
+.cover {
+  position: relative; aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--surface); margin-bottom: 0.3rem;
 }
-
-.project-card:hover {
-  transform: translateY(-2px);
-  background-color: rgba(128, 128, 128, 0.12);
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.35s; }
+.project-card:hover .cover img { transform: scale(1.025); }
+.cover-placeholder {
+  position: absolute; inset: 0; display: grid; align-content: end; padding: 0.9rem;
+  font: 800 1.5rem/1 var(--display); font-stretch: 112%; letter-spacing: -0.025em; color: var(--accent);
 }
-
-.project-card:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 2px;
+.count {
+  position: absolute; left: 0.5rem; bottom: 0.5rem; padding: 0.25rem 0.45rem; border-radius: 3px;
+  font: 500 0.6875rem/1 var(--mono); background: var(--paper); color: var(--ink);
 }
-
-.project-card-image {
-  width: var(--project-card-size);
-  height: var(--project-card-size);
-  aspect-ratio: 1 / 1;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-top-left-radius: 36px;
-  border-bottom-left-radius: 36px;
-}
-
-.project-card-content {
-  display: flex;
-  padding: 16px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  flex: 1 0 0;
-  min-width: 0; /* lets the text children truncate instead of stretching */
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-/* Title and the optional progress badge share one line; the title truncates */
-.project-card-heading {
-  display: flex;
-  align-items: center;
-  align-self: stretch;
-  gap: 10px;
-  min-width: 0;
-}
-
-.project-card-title {
-  min-width: 0;
-  color: var(--text-primary);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 24px;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/*
- * Always occupies exactly three lines - clamped when longer, reserved when
- * shorter. This is what keeps every card the same height.
- */
-.project-card-short-description {
-  align-self: stretch;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  height: calc(3 * 1.4em);
-  color: var(--text-primary);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.project-card-footer {
-  display: flex;
-  align-items: center;
-  align-self: stretch;
-  justify-content: flex-start;
-  gap: 16px;
-  min-width: 0;
-  margin-top: auto;
-}
-
-/*
- * Pin the repo buttons right even when the card has no tech bubbles at all
- * (TechBubbles renders nothing for an empty list, so space-between would
- * leave a lone button sitting on the left).
- */
-.project-card-footer .repository-link,
-.project-card-footer .repository-links-split {
-  margin-left: auto;
-}
-
-/*
- * Too narrow for the image to sit beside the text (phones, and the desktop
- * right column on small laptops): stack the image on top as a banner and let
- * the card grow to fit.
- */
-@container (max-width: 479px) {
-  .project-card {
-    flex-direction: column;
-    height: auto;
-    border-radius: 24px;
-  }
-
-  .project-card-image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
-  }
-
-  .project-card-content {
-    flex: none;
-  }
-
-  .project-card-title {
-    font-size: 20px;
-  }
-
-  .project-card-short-description {
-    font-size: 14px;
-  }
-
-  /* Bubbles get their own row so the repo buttons don't crush them */
-  .project-card-footer {
-    flex-wrap: wrap;
-    row-gap: 12px;
-  }
-
-  .project-card-footer .tech-bubbles {
-    flex-basis: 100%;
-  }
+.card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.project-card h3 { margin: 0; font: 750 1.125rem/1.2 var(--display); font-stretch: 105%; letter-spacing: -0.01em; }
+.project-card:hover h3 { color: var(--accent); }
+/* The title button covers the whole card, so the card is one click target */
+.open { padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; }
+.open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.short {
+  margin: 0; font-size: 0.9375rem; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }

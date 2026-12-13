@@ -1,28 +1,12 @@
-.experience {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  padding: 20px 0 60px 0;
+.jobs { list-style: none; margin: 0; padding: 0; }
+.jobs > li {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 1.5rem;
+  padding-block: 1rem; border-bottom: 1px solid var(--line);
 }
-
-.resume {
-  color: var(--text-primary);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 500;
-  line-height: normal;
-  align-self: flex-end;
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 1024px) {
-  .experience {
-    gap: 28px;
-    padding: 0 0 8px 0;
-  }
-
-  .resume {
-    font-size: 14px;
-  }
-}
+.jobs > li:first-child { padding-top: 0; }
+@media (min-width: 640px) { .jobs > li { grid-template-columns: 9.5rem minmax(0, 1fr); } }
+.when { font: 400 0.75rem/1.6 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.job { display: grid; gap: 0.4rem; }
+.job h3 { margin: 0; font: 750 1.0625rem/1.25 var(--display); font-stretch: 105%; }
+.job h3 span { font-family: var(--body); font-weight: 400; font-style: italic; color: var(--muted); font-stretch: 100%; }
+.job p { margin: 0; font-size: 0.9375rem; max-width: 40rem; }
