@@ -1,7 +1,7 @@
 const about = {
   paragraphs: [
     "I'm Danyael (Yael), a software engineer and Computer Science graduate of the University of the Philippines Diliman (2025). From January to November 2026 I was a junior software engineer on the **Marketplace Quality team at Freelancer.com**, working on **LLM-powered search** and checkout performance. I'm now **open to junior and associate software engineer roles**.",
-    "My strongest work is on the backend. On Urban Quest I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies, and **more than 100 pgTAP tests** covering its access rules. I also **build most of the Expo app**, from group chat to profiles and onboarding, in a frontend repository my teammate owns. I'm working toward a role in **cloud engineering**. Outside work I follow technology and finance, read, and play video games.",
+    "My strongest work is on the backend. On Urban Quest, where I'm co-founder and lead engineer, I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies, and **more than 100 pgTAP tests** covering its access rules. I also **build most of the Expo app**, from group chat to profiles and onboarding, in a frontend repository my teammate owns. I'm working toward a role in **cloud engineering**. Outside work I follow technology and finance, read, and play video games.",
   ],
   facts: [
     ["Core stack", "TypeScript, Next.js, Supabase, PostgreSQL, Python"],
@@ -37,15 +37,15 @@ const projects = [
     slug: "urban-quest",
     title: "Urban Quest",
     live: true,
-    role: "Two-person team · I own the backend and build most of the app",
+    role: "Co-founder & Lead Engineer · two-person team",
     short:
-      "An activity-based social app for London: users join or start small groups heading to the same activity and coordinate in group chat. I own the backend and much of the recent app work.",
+      "An activity-based social app for London: users join or start small groups heading to the same activity and coordinate in group chat. I'm co-founder and lead engineer: I own the backend and build most of the app.",
     figures: [
       ["100+", "pgTAP tests on access rules"],
       ["38 → 84", "Playwright end-to-end tests"],
     ],
     long: [
-      "Built by a two-person team. I **designed the PostgreSQL schema** for activities, groups, chat, profiles, connections and moderation, **implemented row-level security** so users can reach only the data they are permitted to see, and wrote the SQL functions behind joining groups and connecting after a meetup. **Privacy and safety rules live in the database itself**: it keeps contact details out of group chats and enforces blocking and reporting.",
+      "I co-founded Urban Quest and lead its engineering in a two-person team. I **designed the 16-table PostgreSQL schema** for activities, groups, chat, profiles, connections and moderation, **implemented row-level security** so users can reach only the data they are permitted to see, and wrote the SQL functions behind joining groups and connecting after a meetup. **Privacy and safety rules live in the database itself**: it keeps contact details out of group chats and enforces blocking and reporting.",
       "On the Expo client I delivered profiles and onboarding, **group chat with replies, reactions, edits and unread counts**, and redesigns of the Home, activity and Groups screens. I also **expanded the Playwright end-to-end suite from 38 to 84 tests** and built the marketing and waitlist site in Next.js.",
     ],
     stack: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript", "Playwright", "Next.js"],
@@ -75,7 +75,7 @@ const projects = [
     slug: "ecoloop",
     title: "EcoLoop",
     live: false,
-    role: "Team IoT project · I built the web stack",
+    role: "UP CS IoT Cup entry · I built the web stack",
     short:
       "An IoT recycling project that pairs Arduino hardware with a web platform. I built the full web stack and the AI-based bottle recognition.",
     long: [
