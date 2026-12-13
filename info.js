@@ -1,7 +1,7 @@
 const about = {
   paragraphs: [
     "I'm Danyael (Yael), a software engineer and Computer Science graduate of the University of the Philippines Diliman (2025). From January to November 2026 I was a junior software engineer on the **Marketplace Quality team at Freelancer.com**, working on **LLM-powered search** and checkout performance. I'm now **open to junior and associate software engineer roles**.",
-    "My strongest work is on the backend. On Urban Quest I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies, and a suite of **more than 100 pgTAP tests** covering its access rules. I am currently building toward a role in **cloud engineering**. Outside work I follow technology and finance, read, and play video games.",
+    "My strongest work is on the backend. On Urban Quest I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies, and **more than 100 pgTAP tests** covering its access rules. I also **build most of the Expo app**, from group chat to profiles and onboarding, in a frontend repository my teammate owns. I'm working toward a role in **cloud engineering**. Outside work I follow technology and finance, read, and play video games.",
   ],
   facts: [
     ["Core stack", "TypeScript, Next.js, Supabase, PostgreSQL, Python"],
@@ -37,7 +37,7 @@ const projects = [
     slug: "urban-quest",
     title: "Urban Quest",
     live: true,
-    role: "Two-person team · I own the backend",
+    role: "Two-person team · I own the backend and build most of the app",
     short:
       "An activity-based social app for London: users join or start small groups heading to the same activity and coordinate in group chat. I own the backend and much of the recent app work.",
     figures: [
