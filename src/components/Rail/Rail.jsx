@@ -94,6 +94,9 @@ export default function Rail() {
           <span className="dot" aria-hidden="true" />
           Open to Junior / Associate Software Engineer roles
         </p>
+        <a className="btn solid resume" href={RESUME} target="_blank" rel="noopener noreferrer">
+          Résumé ↗
+        </a>
       </div>
       <nav className="toc" aria-label="Sections">
         {SECTIONS.map(([id, label]) => (
@@ -103,9 +106,6 @@ export default function Rail() {
         ))}
       </nav>
       <div className="reach">
-        <a className="btn solid resume" href={RESUME} target="_blank" rel="noopener noreferrer">
-          Résumé ↗
-        </a>
         <div className="email">
           <a href={`mailto:${EMAIL}`} ref={emailRef}>
             {EMAIL}
