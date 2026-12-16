@@ -87,8 +87,8 @@ export default function Rail() {
           <span>Dela Cruz</span>
         </h1>
         <p className="lede">
-          Full-stack engineer with a focus on the backend: PostgreSQL data modelling, access
-          control and automated testing for web and mobile products.
+          I build web and mobile apps end to end, but I'm happiest in the backend: Postgres
+          schemas, access rules and the tests behind them.
         </p>
         <p className="now">
           <span className="dot" aria-hidden="true" />

@@ -1,7 +1,7 @@
 const about = {
   paragraphs: [
-    "I'm Danyael (Yael), a software engineer and Computer Science graduate of the University of the Philippines Diliman (2025). From January to November 2026 I was a junior software engineer on the **Marketplace Quality team at Freelancer.com**, working on **LLM-powered search** and checkout performance. I'm now **open to junior and associate software engineer roles**.",
-    "My strongest work is on the backend. On Urban Quest, where I'm co-founder and lead engineer, I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies, and **more than 100 pgTAP tests** covering its access rules. I also **build most of the Expo app**, from group chat to profiles and onboarding, in a frontend repository my teammate owns. I'm working toward a role in **cloud engineering**. Outside work I follow technology and finance, read, and play video games.",
+    "I'm Danyael, Yael for short. I studied Computer Science at UP Diliman and graduated in 2025. From January to November 2026 I was a junior software engineer on **Freelancer.com's Marketplace Quality team**, where I worked on **LLM-powered search** and on making checkout faster. Now I'm looking for **junior or associate software engineer roles**.",
+    "I do my best work on the backend. On Urban Quest, which I co-founded and lead engineering for, I **own the Supabase backend**: the PostgreSQL schema, the row-level security policies and the **100+ pgTAP tests** that check them. I also **build most of the Expo app**, from group chat to profiles and onboarding, even though the frontend repo is my teammate's. Next I want to move toward **cloud engineering**. Away from work I keep up with tech and finance, read, and play video games.",
   ],
   facts: [
     ["Core stack", "TypeScript, Next.js, Supabase, PostgreSQL, Python"],
@@ -19,10 +19,10 @@ const projects = [
     live: true,
     role: "Personal project · built end to end",
     short:
-      "A personal productivity platform for expenses, goals, journaling and reminders, paired with an automated agent that finds and ranks remote job openings every day.",
+      "An app I built for myself to track expenses, goals, journal entries and reminders, plus an agent that looks for remote jobs every day and ranks them for me.",
     long: [
-      "A single-user Next.js and Supabase application that brings finances, goals, journaling, reminders and job search together behind one login. Gemini powers natural-language quick entry, spending insights and budget questions. Each AI request **falls back through a ranked list of models and then to rule-based responses**, so features keep working when a provider is unavailable. A scheduled Vercel job sends a **weekly email digest** through Resend.",
-      "The job agent is a Python service that **runs daily on GitHub Actions**. It collects listings from public job boards, filters them by keyword, **scores each one against my resume with Gemini**, saves the strongest matches to the Portal and sends alerts through Telegram. The Portal reads the agent's run log to show its status, so **late or failed runs are visible at a glance**.",
+      "It's a Next.js and Supabase app with one user, me, and it keeps my finances, goals, journal, reminders and job search behind one login. Gemini handles quick entry in plain language, spending insights and budget questions. If a model is down or rate-limited, the request **falls back through a ranked list of models and then to rule-based answers**, so the features keep working anyway. Once a week a Vercel cron job sends me a **digest email** through Resend.",
+      "The job agent is a Python program that **runs every day on GitHub Actions**. It pulls listings from public job boards, filters them by keyword and has **Gemini score each one against my résumé**. The best matches get saved to the Portal and sent to me on Telegram. The Portal also reads the agent's run log, so **I can see straight away when a run is late or has failed**.",
     ],
     stack: ["Next.js", "Supabase", "Python", "Gemini API", "TypeScript", "GitHub Actions", "Resend"],
     repos: [["github.com/NotYael/the-portal", "https://github.com/NotYael/the-portal"]],
@@ -39,14 +39,14 @@ const projects = [
     live: true,
     role: "Co-founder & Lead Engineer · two-person team",
     short:
-      "An activity-based social app for London: users join or start small groups heading to the same activity and coordinate in group chat. I'm co-founder and lead engineer: I own the backend and build most of the app.",
+      "A social app for London built around activities. You join or start a small group going to the same thing, then sort out the details in group chat. I co-founded it, own the backend and build most of the app.",
     figures: [
       ["100+", "pgTAP tests on access rules"],
       ["38 → 84", "Playwright end-to-end tests"],
     ],
     long: [
-      "I co-founded Urban Quest and lead its engineering in a two-person team. I **designed the 16-table PostgreSQL schema** for activities, groups, chat, profiles, connections and moderation, **implemented row-level security** so users can reach only the data they are permitted to see, and wrote the SQL functions behind joining groups and connecting after a meetup. **Privacy and safety rules live in the database itself**: it keeps contact details out of group chats and enforces blocking and reporting.",
-      "On the Expo client I delivered profiles and onboarding, **group chat with replies, reactions, edits and unread counts**, and redesigns of the Home, activity and Groups screens. I also **expanded the Playwright end-to-end suite from 38 to 84 tests** and built the marketing and waitlist site in Next.js.",
+      "There are two of us. I **designed the 16-table PostgreSQL schema** behind activities, groups, chat, profiles, connections and moderation, and **wrote the row-level security policies** that decide who can see what. I also wrote the SQL functions for joining a group and for connecting with someone after a meetup. **The privacy and safety rules live in the database itself**, which keeps contact details out of group chats and enforces blocking and reporting.",
+      "In the Expo app I built profiles and onboarding, **group chat with replies, reactions, edits and unread counts**, and new designs for the Home, activity and Groups screens. I **grew the Playwright end-to-end suite from 38 to 84 tests** and built the marketing and waitlist site in Next.js.",
     ],
     stack: ["React Native", "Expo", "Supabase", "PostgreSQL", "TypeScript", "Playwright", "Next.js"],
     shots: [
@@ -64,9 +64,9 @@ const projects = [
     live: true,
     role: "Client project · developer",
     short:
-      "A website for a Philippine architecture firm presenting its projects, team and design process, with a contact form that records inquiries and sends email notifications.",
+      "A website for C.A. Design House, an architecture firm in the Philippines. It shows the firm's projects, team and design process, and has a contact form for inquiries.",
     long: [
-      "Developed in Next.js and TypeScript for C.A. Design House. The site includes an animated logo introduction, a services overview, **project and team pages with dedicated detail views**, and a walkthrough of the firm's design process. Inquiries from the contact form are **stored in Supabase and trigger email notifications through Resend**.",
+      "I built it in Next.js and TypeScript. It opens with an animated logo, then covers the firm's services, its **projects and team, each with its own detail page**, and a step-by-step look at its design process. When someone sends an inquiry, it's **saved in Supabase and Resend sends an email notification**.",
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "Resend"],
     shots: ["/shots/ca-design-house-1-home.webp"],
@@ -77,9 +77,9 @@ const projects = [
     live: false,
     role: "UP CS IoT Cup entry · I built the web stack",
     short:
-      "An IoT recycling project that pairs Arduino hardware with a web platform. I built the full web stack and the AI-based bottle recognition.",
+      "An IoT recycling project that pairs Arduino hardware with a web app. I built the web side and the bottle recognition.",
     long: [
-      "I developed the **React frontend** and a **Node.js and Express backend on PostgreSQL**, and **integrated the OpenAI API to recognise bottles** for the project's Arduino hardware.",
+      "My part was the web stack: a **React frontend** and a **Node.js and Express backend on PostgreSQL**. I also **hooked up the OpenAI API to recognise bottles** for the Arduino hardware.",
     ],
     stack: ["React", "Express.js", "Node.js", "PostgreSQL", "OpenAI API", "Arduino"],
     repos: [
@@ -94,14 +94,14 @@ const projects = [
     live: false,
     role: "Academic project · built with a partner",
     short:
-      "A text-classification model that predicts a book's genre from its summary, comparing Naive Bayes and Random Forest approaches.",
+      "A model that guesses a book's genre from its summary. We tried Naive Bayes and Random Forest and compared them.",
     figures: [
       ["4,657", "Labelled summaries"],
       ["10", "Genres"],
       ["69.4%", "Test accuracy (Naive Bayes)"],
     ],
     long: [
-      "Built with a partner in Scikit-learn on a labelled dataset of **4,657 book summaries across 10 genres**. The data is heavily imbalanced, with ten times as many thriller summaries as travel, so the Random Forest used **balanced class weights**. After tuning, Multinomial Naive Bayes reached **69.4% accuracy on the held-out test set**, slightly ahead of the Random Forest at 68.3%.",
+      "My partner and I built this in Scikit-learn using **4,657 labelled book summaries across 10 genres**. The data is lopsided, with ten times as many thriller summaries as travel ones, so we gave the Random Forest **balanced class weights**. After tuning, Multinomial Naive Bayes got **69.4% on the held-out test set**, just ahead of the Random Forest at 68.3%.",
     ],
     stack: ["Python", "Scikit-learn", "Naive Bayes", "Random Forest"],
     repos: [["github.com/NotYael/book-classifier-ml", "https://github.com/NotYael/book-classifier-ml"]],
@@ -121,7 +121,7 @@ const experience = [
     dates: "Jan – Nov 2026",
     location: "BGC, Taguig",
     description:
-      "Marketplace Quality team. Moved the AI proposal writer off a retiring fine-tuned model, **cutting cost per request by about 85%**; replaced 14 sequential browser calls in checkout with one backend endpoint, benchmarked **33% faster on desktop and 41% on mobile**; and cut an Elasticsearch query at 20× candidate volume from 47 s to a **0.9 s median**. Shipped **68 production changes** with about 300 automated tests.",
+      "Marketplace Quality team. Moved the AI proposal writer off a fine-tuned model that was being retired, which **cut cost per request by about 85%**. Replaced 14 sequential browser calls in checkout with one backend endpoint, making it **33% faster on desktop and 41% on mobile** in benchmarks. Took an Elasticsearch query at 20× candidate volume from 47 s down to a **0.9 s median**. Shipped **68 production changes** with about 300 automated tests.",
     stack: ["Angular", "TypeScript", "PHP", "Symfony", "Python", "Elasticsearch"],
   },
   {
@@ -131,7 +131,7 @@ const experience = [
     dates: "Sep 2023 – Dec 2025",
     location: "UP Diliman",
     description:
-      "Supported the Diliman Network (DILNET) Helpdesk and helped maintain the reliability of the university's network services.",
+      "Worked the Diliman Network (DILNET) helpdesk and helped keep the university's network services running.",
     stack: [],
   },
   {
@@ -141,7 +141,7 @@ const experience = [
     dates: "Apr – Jun 2025",
     location: "Remote, Netherlands",
     description:
-      "Built an internal dashboard for company operations, then contributed remotely to the development of a React Native travel app.",
+      "Built an internal dashboard for running the company's operations, then worked on a React Native travel app.",
     stack: ["Angular", "TypeScript", "Flask", "PostgreSQL", "React Native", "MongoDB"],
   },
   {
@@ -151,7 +151,7 @@ const experience = [
     dates: "Jun – Aug 2024",
     location: "BGC, Taguig",
     description:
-      "Resolved application defects and improved the UI and user experience. Built a sales report chart in Chart.js and a product report table, developed an AWS Lambda function to transform NinjaVan API responses, and implemented backend APIs for new features.",
+      "Fixed bugs and improved the UI. Built a sales report chart in Chart.js and a product report table, wrote an AWS Lambda function that transforms NinjaVan API responses, and added backend APIs for new features.",
     stack: ["Angular", "TypeScript", "Flask", "PostgreSQL", "AWS Lambda"],
   },
 ];
